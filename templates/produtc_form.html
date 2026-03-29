@@ -1,10 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<form action = "{{ url_for('insert_product') }}" method ="get">
+  <label for = "name">Name</label><br>
+  <input type = "text" id = "name" name = "name" required ><br>
+
+  <label for ="price">Price</label><br>
+  <input type = "number" min = "0" id = "price" name = "price" required ><br>
+
+  <label for ="location">Location</label><br>
+  <input type = "text" id = "location" name = "location" required ><br>
+
+
+  <input type = "submit" value = "Add">
+  <input type = "reset" value = "Reset">
+</form>
+
+{% endblock %}

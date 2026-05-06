@@ -1,12 +1,33 @@
-from pydantic import BaseModel, Field
+#from pydantic import BaseModel, Field
 from typing import Annotated
+from sqlmodel import SQLModel, Field
+
+class BookBase(SQLModel):
+    title: str
+    author: str
+    review: Annotated[int, Field(ge=1, le=5)] = None
+
+class BookCreate(BookBase):
+    pass
+
+class BookPublic(BookBase):
+    id : int
+
+class BookDB(BookBase, table = True):
+    id : int = Field(default = None, primary_key = True)
 
 
-class Book (BaseModel):
+
+"""class BookPatch(BaseModel):
+    title: str | None = None
+    author: str | None = None"""
+
+class Book (SQLModel, table  = True):
     id: int
     title: str
     author: str
     review: Annotated[int, Field(ge=1, le=5)] #il campo review è opzionale, e pydantic controlla che oltre ad essere un intero sia compreso tra 1 e 5
+
     #uso questo per aggiungere dei valori aggiuntivi al nostro schema
     model_config = {"json_schema_extra":{
         "examples": [
